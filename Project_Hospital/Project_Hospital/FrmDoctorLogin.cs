@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace Project_Hospital
 {
-    public partial class Form1 : Form
+    public partial class FrmDoctorLogin : Form
     {
-        public Form1()
+        public FrmDoctorLogin()
         {
             InitializeComponent();
         }
