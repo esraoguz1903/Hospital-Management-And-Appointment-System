@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmEditDoctorInformation));
             this.TxtPassword = new System.Windows.Forms.TextBox();
             this.MskNationalId = new System.Windows.Forms.MaskedTextBox();
             this.TxtSurname = new System.Windows.Forms.TextBox();
@@ -36,14 +37,14 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.CmbSpecialty = new System.Windows.Forms.ComboBox();
             this.BtnInfoUpdate = new System.Windows.Forms.Button();
+            this.CmbSpecialty = new System.Windows.Forms.ComboBox();
+            this.label4 = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // TxtPassword
             // 
-            this.TxtPassword.Location = new System.Drawing.Point(127, 148);
+            this.TxtPassword.Location = new System.Drawing.Point(127, 181);
             this.TxtPassword.Name = "TxtPassword";
             this.TxtPassword.Size = new System.Drawing.Size(156, 31);
             this.TxtPassword.TabIndex = 33;
@@ -74,7 +75,7 @@
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(22, 148);
+            this.label5.Location = new System.Drawing.Point(22, 181);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(99, 23);
             this.label5.TabIndex = 28;
@@ -107,42 +108,44 @@
             this.label1.TabIndex = 24;
             this.label1.Text = "Name :";
             // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(28, 189);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(93, 23);
-            this.label4.TabIndex = 34;
-            this.label4.Text = "Specialty : ";
-            // 
-            // CmbSpecialty
-            // 
-            this.CmbSpecialty.FormattingEnabled = true;
-            this.CmbSpecialty.Location = new System.Drawing.Point(127, 189);
-            this.CmbSpecialty.Name = "CmbSpecialty";
-            this.CmbSpecialty.Size = new System.Drawing.Size(156, 31);
-            this.CmbSpecialty.TabIndex = 35;
-            // 
             // BtnInfoUpdate
             // 
             this.BtnInfoUpdate.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.BtnInfoUpdate.Location = new System.Drawing.Point(90, 235);
+            this.BtnInfoUpdate.Location = new System.Drawing.Point(99, 236);
             this.BtnInfoUpdate.Name = "BtnInfoUpdate";
             this.BtnInfoUpdate.Size = new System.Drawing.Size(122, 44);
             this.BtnInfoUpdate.TabIndex = 36;
             this.BtnInfoUpdate.Text = "Update";
             this.BtnInfoUpdate.UseVisualStyleBackColor = false;
+            this.BtnInfoUpdate.Click += new System.EventHandler(this.BtnInfoUpdate_Click);
+            // 
+            // CmbSpecialty
+            // 
+            this.CmbSpecialty.FormattingEnabled = true;
+            this.CmbSpecialty.Location = new System.Drawing.Point(127, 143);
+            this.CmbSpecialty.Name = "CmbSpecialty";
+            this.CmbSpecialty.Size = new System.Drawing.Size(156, 31);
+            this.CmbSpecialty.TabIndex = 38;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(28, 143);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(93, 23);
+            this.label4.TabIndex = 37;
+            this.label4.Text = "Specialty : ";
             // 
             // FrmEditDoctorInformation
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.BackColor = System.Drawing.Color.LightSeaGreen;
             this.ClientSize = new System.Drawing.Size(320, 304);
-            this.Controls.Add(this.BtnInfoUpdate);
             this.Controls.Add(this.CmbSpecialty);
             this.Controls.Add(this.label4);
+            this.Controls.Add(this.BtnInfoUpdate);
             this.Controls.Add(this.TxtPassword);
             this.Controls.Add(this.MskNationalId);
             this.Controls.Add(this.TxtSurname);
@@ -152,9 +155,12 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Font = new System.Drawing.Font("Corbel", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(5);
+            this.MaximizeBox = false;
             this.Name = "FrmEditDoctorInformation";
             this.Text = "FrmEditDoctorInformation";
+            this.Load += new System.EventHandler(this.FrmEditDoctorInformation_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -170,8 +176,8 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.ComboBox CmbSpecialty;
         private System.Windows.Forms.Button BtnInfoUpdate;
+        private System.Windows.Forms.ComboBox CmbSpecialty;
+        private System.Windows.Forms.Label label4;
     }
 }

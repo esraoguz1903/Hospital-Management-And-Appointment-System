@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmDoctorLogin));
             this.BtnLogin = new System.Windows.Forms.Button();
             this.TxtPassword = new System.Windows.Forms.TextBox();
             this.MskNationalId = new System.Windows.Forms.MaskedTextBox();
@@ -44,6 +45,7 @@
             this.BtnLogin.TabIndex = 13;
             this.BtnLogin.Text = "Login";
             this.BtnLogin.UseVisualStyleBackColor = true;
+            this.BtnLogin.Click += new System.EventHandler(this.BtnLogin_Click);
             // 
             // TxtPassword
             // 
@@ -51,6 +53,7 @@
             this.TxtPassword.Name = "TxtPassword";
             this.TxtPassword.Size = new System.Drawing.Size(164, 31);
             this.TxtPassword.TabIndex = 11;
+            this.TxtPassword.UseSystemPasswordChar = true;
             // 
             // MskNationalId
             // 
@@ -89,10 +92,12 @@
             this.label1.TabIndex = 7;
             this.label1.Text = "Doctor Login Panel";
             // 
-            // DoctorLogin
+            // FrmDoctorLogin
             // 
+            this.AcceptButton = this.BtnLogin;
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.BackColor = System.Drawing.Color.LightSeaGreen;
             this.ClientSize = new System.Drawing.Size(422, 241);
             this.Controls.Add(this.BtnLogin);
@@ -102,8 +107,10 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Font = new System.Drawing.Font("Corbel", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
-            this.Name = "DoctorLogin";
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Margin = new System.Windows.Forms.Padding(5);
+            this.MaximizeBox = false;
+            this.Name = "FrmDoctorLogin";
             this.Text = "DoctorLogin";
             this.ResumeLayout(false);
             this.PerformLayout();

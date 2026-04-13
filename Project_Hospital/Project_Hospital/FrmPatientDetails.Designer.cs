@@ -28,12 +28,15 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmPatientDetails));
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.LblFullName = new System.Windows.Forms.Label();
             this.LblNationalId = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.TxtId = new System.Windows.Forms.TextBox();
+            this.label3 = new System.Windows.Forms.Label();
             this.LnkEditInformation = new System.Windows.Forms.LinkLabel();
             this.BtnTakeAnAppointment = new System.Windows.Forms.Button();
             this.RtxtComplaint = new System.Windows.Forms.RichTextBox();
@@ -46,8 +49,6 @@
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.groupBox4 = new System.Windows.Forms.GroupBox();
             this.dataGridView2 = new System.Windows.Forms.DataGridView();
-            this.label3 = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox3.SuspendLayout();
@@ -107,7 +108,7 @@
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.textBox1);
+            this.groupBox2.Controls.Add(this.TxtId);
             this.groupBox2.Controls.Add(this.label3);
             this.groupBox2.Controls.Add(this.LnkEditInformation);
             this.groupBox2.Controls.Add(this.BtnTakeAnAppointment);
@@ -123,6 +124,23 @@
             this.groupBox2.TabIndex = 1;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Appointment Panel";
+            // 
+            // TxtId
+            // 
+            this.TxtId.Enabled = false;
+            this.TxtId.Location = new System.Drawing.Point(120, 26);
+            this.TxtId.Name = "TxtId";
+            this.TxtId.Size = new System.Drawing.Size(191, 31);
+            this.TxtId.TabIndex = 10;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(71, 27);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(38, 23);
+            this.label3.TabIndex = 9;
+            this.label3.Text = "Id : ";
             // 
             // LnkEditInformation
             // 
@@ -143,6 +161,7 @@
             this.BtnTakeAnAppointment.TabIndex = 7;
             this.BtnTakeAnAppointment.Text = "Take An Appointment";
             this.BtnTakeAnAppointment.UseVisualStyleBackColor = true;
+            this.BtnTakeAnAppointment.Click += new System.EventHandler(this.BtnTakeAnAppointment_Click);
             // 
             // RtxtComplaint
             // 
@@ -234,27 +253,13 @@
             this.dataGridView2.Name = "dataGridView2";
             this.dataGridView2.Size = new System.Drawing.Size(892, 258);
             this.dataGridView2.TabIndex = 0;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(71, 27);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(38, 23);
-            this.label3.TabIndex = 9;
-            this.label3.Text = "Id : ";
-            // 
-            // textBox1
-            // 
-            this.textBox1.Location = new System.Drawing.Point(120, 26);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(191, 31);
-            this.textBox1.TabIndex = 10;
+            this.dataGridView2.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView2_CellClick);
             // 
             // FrmPatientDetails
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.BackColor = System.Drawing.Color.LightSeaGreen;
             this.ClientSize = new System.Drawing.Size(1278, 624);
             this.Controls.Add(this.groupBox4);
@@ -262,7 +267,9 @@
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Font = new System.Drawing.Font("Corbel", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(5);
+            this.MaximizeBox = false;
             this.Name = "FrmPatientDetails";
             this.Text = "Patient Details";
             this.Load += new System.EventHandler(this.FrmPatientDetails_Load);
@@ -298,7 +305,7 @@
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.GroupBox groupBox4;
         private System.Windows.Forms.DataGridView dataGridView2;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.TextBox TxtId;
         private System.Windows.Forms.Label label3;
     }
 }

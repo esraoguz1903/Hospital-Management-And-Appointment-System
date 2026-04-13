@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmDoctorDetails));
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.LblFullName = new System.Windows.Forms.Label();
             this.LblNationalId = new System.Windows.Forms.Label();
@@ -105,7 +106,7 @@
             this.groupBox2.Size = new System.Drawing.Size(379, 321);
             this.groupBox2.TabIndex = 1;
             this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "Appointment Deails";
+            this.groupBox2.Text = "Appointment Details";
             // 
             // RchAppointmentDetail
             // 
@@ -133,6 +134,7 @@
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.Size = new System.Drawing.Size(848, 580);
             this.dataGridView1.TabIndex = 0;
+            this.dataGridView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellClick);
             // 
             // groupBox4
             // 
@@ -154,6 +156,7 @@
             this.BtnLogout.TabIndex = 3;
             this.BtnLogout.Text = "Logout";
             this.BtnLogout.UseVisualStyleBackColor = true;
+            this.BtnLogout.Click += new System.EventHandler(this.BtnLogout_Click);
             // 
             // BtnAnnouncements
             // 
@@ -163,6 +166,7 @@
             this.BtnAnnouncements.TabIndex = 1;
             this.BtnAnnouncements.Text = " Announcements";
             this.BtnAnnouncements.UseVisualStyleBackColor = true;
+            this.BtnAnnouncements.Click += new System.EventHandler(this.BtnAnnouncements_Click);
             // 
             // BtnEditInformation
             // 
@@ -172,11 +176,13 @@
             this.BtnEditInformation.TabIndex = 0;
             this.BtnEditInformation.Text = "Edit Information";
             this.BtnEditInformation.UseVisualStyleBackColor = true;
+            this.BtnEditInformation.Click += new System.EventHandler(this.BtnEditInformation_Click);
             // 
             // FrmDoctorDetails
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.BackColor = System.Drawing.Color.LightSeaGreen;
             this.ClientSize = new System.Drawing.Size(1275, 635);
             this.Controls.Add(this.groupBox4);
@@ -184,9 +190,12 @@
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Font = new System.Drawing.Font("Corbel", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(5);
+            this.MaximizeBox = false;
             this.Name = "FrmDoctorDetails";
             this.Text = "Doctor Details";
+            this.Load += new System.EventHandler(this.FrmDoctorDetails_Load);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.groupBox2.ResumeLayout(false);

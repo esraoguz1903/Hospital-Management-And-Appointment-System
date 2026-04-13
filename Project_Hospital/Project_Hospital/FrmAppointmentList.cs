@@ -2,11 +2,13 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Data.SqlClient;
 
 namespace Project_Hospital
 {
@@ -16,5 +18,16 @@ namespace Project_Hospital
         {
             InitializeComponent();
         }
+
+        DBSqlConnection dBSqlConnection = new DBSqlConnection();
+        private void FrmAppointmentList_Load(object sender, EventArgs e)
+        {
+            DataTable dt = new DataTable();
+            SqlDataAdapter da = new SqlDataAdapter("select * from Tbl_Appointments", dBSqlConnection.connection());
+            da.Fill(dt);
+            dataGridView1.DataSource = dt;
+        }
+        
+        
     }
 }

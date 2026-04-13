@@ -76,10 +76,10 @@ namespace Project_Hospital
         private void CmbDoktor_SelectedIndexChanged(object sender, EventArgs e)
         {
             DataTable dt = new DataTable();
-            SqlDataAdapter da = new SqlDataAdapter("select * from Tbl_Appointments where AppointmentSpecialty = @p1 and AppointmentDoctor = @p2",dBSqlConnection.connection());
+            SqlDataAdapter da = new SqlDataAdapter("select * from Tbl_Appointments where AppointmentSpecialty = @p1 and AppointmentDoctor = @p2 and AppointmentStatus = 0",dBSqlConnection.connection());
             da.SelectCommand.Parameters.AddWithValue("@p1", CmbSpecialty.Text);  //SqlDataAdapter nesnesinin doğrudan Parameters listesi olmadığı için parametreleri doğrudan comboboxlar ile eşleştiremeyiz
             //Bu yüzden de SelectCommand kullanıyoruz yazdığımız sorgudaki select kelimesini da nesnesi hemen SelectCommand a teslim ediyor ve onun içindeki Parameters listesi ile işlemn yapıyoruz. 
-            da.SelectCommand.Parameters.AddWithValue("@p2", CmbDoktor.Text);
+            da.SelectCommand.Parameters.AddWithValue("@p2", CmbDoktor.Text); 
             da.Fill(dt);
             dataGridView2.DataSource = dt;
         }
@@ -90,6 +90,26 @@ namespace Project_Hospital
             editPatientInformation.nationalId = LblNationalId.Text;
             editPatientInformation.Show();
             
+        }
+
+        private void dataGridView2_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            int selectRow = dataGridView2.SelectedCells[0].RowIndex;
+                TxtId.Text = dataGridView2.Rows[selectRow].Cells[0].Value.ToString();
+
+        }
+
+        private void BtnTakeAnAppointment_Click(object sender, EventArgs e)
+        {
+            SqlCommand command = new SqlCommand("update Tbl_Appointments set AppointmentStatus = 1, PatientNationalId = @p1, PatientComplaint = @p2 where AppointmentId = @p3 ", dBSqlConnection.connection());
+            command.Parameters.AddWithValue("@p1", LblNationalId.Text);
+            command.Parameters.AddWithValue("@p2", RtxtComplaint.Text); 
+            command.Parameters.AddWithValue("@p3", TxtId.Text);
+            command.ExecuteNonQuery();
+            dBSqlConnection.connection().Close();
+            MessageBox.Show("An appointment has been scheduled");
+            
+
         }
     }
 }

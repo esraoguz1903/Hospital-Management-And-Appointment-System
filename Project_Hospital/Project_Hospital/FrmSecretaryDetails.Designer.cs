@@ -38,7 +38,6 @@
             this.BtnCreateAnnouncement = new System.Windows.Forms.Button();
             this.RchAnnouncement = new System.Windows.Forms.RichTextBox();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
-            this.BtnUpdate = new System.Windows.Forms.Button();
             this.BtnSave = new System.Windows.Forms.Button();
             this.MskNationalId = new System.Windows.Forms.MaskedTextBox();
             this.CmbDoctor = new System.Windows.Forms.ComboBox();
@@ -61,6 +60,7 @@
             this.btnAppointmentList = new System.Windows.Forms.Button();
             this.BtnSpecialtyPanel = new System.Windows.Forms.Button();
             this.btnDoctorPanel = new System.Windows.Forms.Button();
+            this.button1 = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox3.SuspendLayout();
@@ -151,7 +151,6 @@
             // 
             // groupBox3
             // 
-            this.groupBox3.Controls.Add(this.BtnUpdate);
             this.groupBox3.Controls.Add(this.BtnSave);
             this.groupBox3.Controls.Add(this.MskNationalId);
             this.groupBox3.Controls.Add(this.CmbDoctor);
@@ -172,15 +171,6 @@
             this.groupBox3.TabIndex = 2;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Appointment Panel";
-            // 
-            // BtnUpdate
-            // 
-            this.BtnUpdate.Location = new System.Drawing.Point(138, 366);
-            this.BtnUpdate.Name = "BtnUpdate";
-            this.BtnUpdate.Size = new System.Drawing.Size(143, 42);
-            this.BtnUpdate.TabIndex = 14;
-            this.BtnUpdate.Text = "Update";
-            this.BtnUpdate.UseVisualStyleBackColor = true;
             // 
             // BtnSave
             // 
@@ -349,6 +339,7 @@
             // 
             // groupBox6
             // 
+            this.groupBox6.Controls.Add(this.button1);
             this.groupBox6.Controls.Add(this.btnAppointmentList);
             this.groupBox6.Controls.Add(this.BtnSpecialtyPanel);
             this.groupBox6.Controls.Add(this.btnDoctorPanel);
@@ -361,31 +352,43 @@
             // 
             // btnAppointmentList
             // 
-            this.btnAppointmentList.Location = new System.Drawing.Point(453, 30);
+            this.btnAppointmentList.Location = new System.Drawing.Point(315, 40);
             this.btnAppointmentList.Name = "btnAppointmentList";
-            this.btnAppointmentList.Size = new System.Drawing.Size(188, 42);
+            this.btnAppointmentList.Size = new System.Drawing.Size(161, 42);
             this.btnAppointmentList.TabIndex = 16;
             this.btnAppointmentList.Text = "Appointment List";
             this.btnAppointmentList.UseVisualStyleBackColor = true;
+            this.btnAppointmentList.Click += new System.EventHandler(this.btnAppointmentList_Click);
             // 
             // BtnSpecialtyPanel
             // 
-            this.BtnSpecialtyPanel.Location = new System.Drawing.Point(239, 30);
+            this.BtnSpecialtyPanel.Location = new System.Drawing.Point(168, 40);
             this.BtnSpecialtyPanel.Name = "BtnSpecialtyPanel";
-            this.BtnSpecialtyPanel.Size = new System.Drawing.Size(188, 42);
+            this.BtnSpecialtyPanel.Size = new System.Drawing.Size(141, 42);
             this.BtnSpecialtyPanel.TabIndex = 15;
             this.BtnSpecialtyPanel.Text = "Specialty Panel";
             this.BtnSpecialtyPanel.UseVisualStyleBackColor = true;
+            this.BtnSpecialtyPanel.Click += new System.EventHandler(this.BtnSpecialtyPanel_Click);
             // 
             // btnDoctorPanel
             // 
-            this.btnDoctorPanel.Location = new System.Drawing.Point(25, 30);
+            this.btnDoctorPanel.Location = new System.Drawing.Point(28, 40);
             this.btnDoctorPanel.Name = "btnDoctorPanel";
-            this.btnDoctorPanel.Size = new System.Drawing.Size(188, 42);
+            this.btnDoctorPanel.Size = new System.Drawing.Size(134, 42);
             this.btnDoctorPanel.TabIndex = 14;
             this.btnDoctorPanel.Text = "Doctor Panel";
             this.btnDoctorPanel.UseVisualStyleBackColor = true;
             this.btnDoctorPanel.Click += new System.EventHandler(this.btnDoctorPanel_Click);
+            // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(485, 40);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(161, 42);
+            this.button1.TabIndex = 17;
+            this.button1.Text = "Announcements";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // FrmSecretaryDetails
             // 
@@ -433,21 +436,13 @@
         private System.Windows.Forms.Button BtnCreateAnnouncement;
         private System.Windows.Forms.RichTextBox RchAnnouncement;
         private System.Windows.Forms.GroupBox groupBox3;
-        private System.Windows.Forms.CheckBox ChkState;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Button BtnUpdate;
         private System.Windows.Forms.Button BtnSave;
-        private System.Windows.Forms.MaskedTextBox MskNationalId;
-        private System.Windows.Forms.ComboBox CmbDoctor;
-        private System.Windows.Forms.ComboBox CmbSpecialty;
-        private System.Windows.Forms.MaskedTextBox MskTime;
-        private System.Windows.Forms.MaskedTextBox MskDate;
-        private System.Windows.Forms.TextBox TxtId;
         private System.Windows.Forms.GroupBox groupBox4;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.GroupBox groupBox5;
@@ -456,5 +451,13 @@
         private System.Windows.Forms.Button BtnSpecialtyPanel;
         private System.Windows.Forms.Button btnDoctorPanel;
         private System.Windows.Forms.Button btnAppointmentList;
+        public System.Windows.Forms.CheckBox ChkState;
+        public System.Windows.Forms.MaskedTextBox MskNationalId;
+        public System.Windows.Forms.ComboBox CmbDoctor;
+        public System.Windows.Forms.ComboBox CmbSpecialty;
+        public System.Windows.Forms.MaskedTextBox MskTime;
+        public System.Windows.Forms.MaskedTextBox MskDate;
+        public System.Windows.Forms.TextBox TxtId;
+        private System.Windows.Forms.Button button1;
     }
 }

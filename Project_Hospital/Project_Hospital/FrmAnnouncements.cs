@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Data.SqlClient;
 
 namespace Project_Hospital
 {
@@ -15,6 +16,14 @@ namespace Project_Hospital
         public FrmAnnouncements()
         {
             InitializeComponent();
+        }
+        DBSqlConnection dBSqlConnection = new DBSqlConnection();
+        private void FrmAnnouncements_Load(object sender, EventArgs e)
+        {
+            DataTable dt = new DataTable();
+            SqlDataAdapter da = new SqlDataAdapter("select * from Tbl_Announcements", dBSqlConnection.connection());
+            da.Fill(dt);
+            dataGridView1.DataSource = dt;
         }
     }
 }

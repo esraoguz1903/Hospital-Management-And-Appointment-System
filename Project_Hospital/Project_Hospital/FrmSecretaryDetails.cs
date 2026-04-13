@@ -70,6 +70,25 @@ namespace Project_Hospital
             
         }
 
+        private void BtnSpecialtyPanel_Click(object sender, EventArgs e)
+        {
+            FrmSpecialtyPanel specialtyPanel = new FrmSpecialtyPanel();
+            specialtyPanel.Show();
+        }
+
+        private void btnAppointmentList_Click(object sender, EventArgs e)
+        {
+            FrmAppointmentList appointmentList = new FrmAppointmentList();
+            appointmentList.Show();
+            
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            FrmAnnouncements announcements = new FrmAnnouncements();
+            announcements.Show();
+        }
+
         private void FrmSecretaryDetails_Load(object sender, EventArgs e)
         {
             LblNationalId.Text = nationalId;
